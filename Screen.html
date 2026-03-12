@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body{
+margin:0;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto;
+background:#000;
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+overflow:hidden;
+}
+
+/* background content */
+
+.main{
+text-align:center;
+}
+
+button{
+width:280px;
+padding:18px;
+border-radius:40px;
+border:none;
+font-size:18px;
+margin-top:20px;
+}
+
+.ask{
+background:#1c1c1e;
+color:white;
+border:1px solid #2c2c2e;
+}
+
+/* blur overlay */
+
+.blur{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+backdrop-filter:blur(20px);
+background:rgba(0,0,0,0.4);
+display:none;
+align-items:center;
+justify-content:center;
+}
+
+/* modal */
+
+.modal{
+background:#f2f2f7;
+color:black;
+width:320px;
+border-radius:30px;
+padding:25px;
+text-align:center;
+animation:slideUp .35s ease;
+}
+
+@keyframes slideUp{
+from{
+transform:translateY(80px);
+opacity:0;
+}
+to{
+transform:translateY(0);
+opacity:1;
+}
+}
+
+/* close button */
+
+.close{
+position:absolute;
+top:20px;
+right:25px;
+font-size:22px;
+cursor:pointer;
+}
+
+/* passcode dots */
+
+.dots{
+font-size:28px;
+letter-spacing:15px;
+margin:20px 0 25px;
+}
+
+/* keypad */
+
+.keypad{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:12px;
+}
+
+.key{
+background:white;
+padding:16px;
+border-radius:12px;
+font-size:22px;
+box-shadow:0 2px 4px rgba(0,0,0,0.15);
+cursor:pointer;
+}
+
+.key small{
+display:block;
+font-size:10px;
+color:#555;
+}
+
+.zero{
+grid-column:2;
+}
+
+.delete{
+grid-column:3;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="main">
+
+<h2>Time Limit</h2>
+<p>You've reached your limit on YouTube.</p>
+
+<button class="ask" onclick="openPasscode()">Ask For More Time</button>
+
+</div>
+
+
+<div class="blur" id="blur">
+
+<div class="modal">
+
+<div class="close" onclick="closePasscode()">✕</div>
+
+<h3>Enter Screen Time Passcode</h3>
+
+<div class="dots" id="dots">○ ○ ○ ○</div>
+
+<div class="keypad">
+
+<div class="key" onclick="press(1)">1</div>
+<div class="key" onclick="press(2)">2<small>ABC</small></div>
+<div class="key" onclick="press(3)">3<small>DEF</small></div>
+
+<div class="key" onclick="press(4)">4<small>GHI</small></div>
+<div class="key" onclick="press(5)">5<small>JKL</small></div>
+<div class="key" onclick="press(6)">6<small>MNO</small></div>
+
+<div class="key" onclick="press(7)">7<small>PQRS</small></div>
+<div class="key" onclick="press(8)">8<small>TUV</small></div>
+<div class="key" onclick="press(9)">9<small>WXYZ</small></div>
+
+<div></div>
+<div class="key zero" onclick="press(0)">0</div>
+<div class="key delete" onclick="del()">⌫</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let code="";
+
+function openPasscode(){
+document.getElementById("blur").style.display="flex";
+}
+
+function closePasscode(){
+document.getElementById("blur").style.display="none";
+code="";
+update();
+}
+
+function press(n){
+
+if(code.length<4){
+code+=n;
+update();
+}
+
+}
+
+function del(){
+code=code.slice(0,-1);
+update();
+}
+
+function update(){
+
+let dots="";
+for(let i=0;i<4;i++){
+
+if(i<code.length){
+dots+="● ";
+}else{
+dots+="○ ";
+}
+
+}
+
+document.getElementById("dots").innerText=dots;
+
+}
+
+</script>
+
+</body>
+</html>
